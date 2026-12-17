@@ -145,8 +145,13 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .hp{position:absolute;left:-9999px}
 .contact{text-align:center;padding:48px 20px}
 .contact h2{font-size:18px;font-weight:700;margin-bottom:14px}
-.contact .links{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
-.contact .btn{padding:11px 22px;font-size:14px}
+.contact .links{display:flex;gap:14px 34px;justify-content:center;flex-wrap:wrap}
+.contact .links a{display:inline-flex;align-items:center;gap:9px;font-size:15px;text-decoration:none;color:var(--ink)}
+.contact .links a span{border-bottom:1px solid transparent;transition:border-color .2s}
+.contact .links a:hover span{border-color:currentColor}
+.contact .links svg{color:var(--burgundy)}
+.contact .at{font-style:normal;font-weight:600;font-size:19px;line-height:1;color:var(--burgundy);width:20px;text-align:center}
+.wallsec{margin-top:56px}
 
 /* footer */
 .foot{background:var(--ink);color:#cfc6c7;padding:36px 20px;display:flex;flex-direction:column;align-items:center;gap:14px;font-size:13px}
