@@ -27,12 +27,12 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .bag-btn span{display:inline-grid;place-items:center;min-width:20px;height:20px;border-radius:10px;background:var(--burgundy);color:#fff;font-size:11px;margin-left:4px;padding:0 5px}
 .dnav{display:none}
 .hdr .wl{display:none}
-@media(min-width:1000px){
+@media(min-width:1240px){
   .hdr{padding:0 40px}
   .burger-btn{display:none}
   .dnav{display:flex;gap:24px;font-size:14px}
   .dnav>div{position:relative}
-  .dnav a,.dnav button{text-decoration:none;padding:20px 0;display:block}
+  .dnav a,.dnav button{text-decoration:none;padding:20px 0;display:block;white-space:nowrap}
   .dnav .fab{font-weight:700;color:var(--burgundy)}
   .dnav .dd{position:absolute;left:-18px;top:100%;background:#fff;border:1px solid var(--line);padding:10px 18px;min-width:220px;display:none;box-shadow:0 12px 30px rgba(41,42,45,.08)}
   .dnav>div:hover .dd,.dnav>div:focus-within .dd{display:block}
