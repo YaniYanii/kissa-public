@@ -26,7 +26,7 @@
       </nav>
     </div>
     <a class="logo" href="../website/index.html" aria-label="KISSA home"><img src="../assets-public/brand/logo/kissa-logo-script-burgundy.svg" alt="KISSA"></a>
-    <div class="right"><button class="wl" data-join>Waitlist</button><button class="bag-btn" data-open="#bag">Bag<span>0</span></button></div>
+    <div class="right"><button class="wl" data-join>Waitlist</button><button class="bag-btn" data-open="#bag">Bag<span class="bagn">0</span></button></div>
   </header>
 </div>
 <main>
@@ -40,8 +40,8 @@
       <div class="big-sws"></div>
       <div class="lab">Size <button data-size-guide>Size guide</button></div>
       <div class="sizes"><button>XS</button><button>S</button><button>M</button><button>L</button></div>
-      <button class="btn full" style="margin-top:22px" data-join>Join the waitlist</button>
-      <div class="cta-note">KISSA launches soon. You will hear first.</div>
+      <button class="btn full" style="margin-top:22px" data-add>Add to bag</button>
+      <div class="cta-note">Choose your size, then add to bag.</div>
       <div class="acc">
         <details open><summary>The fabric</summary><div class="body" data-fabric></div></details>
         <details><summary>Fit &amp; details</summary><div class="body" data-fit></div></details>
@@ -78,7 +78,7 @@
       <button class="m-row m-grp" data-sub="s-bot">Bottoms <span class="chev">›</span></button>
       <button class="m-row m-grp" data-sub="s-col">Colour <span class="chev">›</span></button>
       <div class="m-gap"></div>
-      <button class="m-row m-pg strong" data-open="#bag">My bag (0) <span>⟶</span></button>
+      <button class="m-row m-pg strong" data-open="#bag">My bag (<span class="bagn">0</span>) <span>⟶</span></button>
       <a class="m-row m-pg" href="../website/about.html">About</a>
       <button class="m-row m-pg" data-join>Join the waitlist</button>
       <a class="m-row m-pg" href="../website/index.html#contact">Contact</a>
@@ -90,9 +90,9 @@
   </div>
 </aside>
 <aside class="drawer right" id="bag" aria-label="Bag">
-  <div class="dh"><b style="font-size:18px">My bag (0)</b><button class="x" data-close aria-label="Close">×</button></div>
-  <div class="bag-body"><div class="bag-empty"><b>Your bag is empty</b>KISSA opens soon. Join the waitlist and you will be the first to shop.</div></div>
-  <div class="bag-foot"><button class="btn full" data-join>Join the waitlist</button></div>
+  <div class="dh"><b style="font-size:18px">My bag (<span class="bagn">0</span>)</b><button class="x" data-close aria-label="Close">×</button></div>
+  <div class="bag-body"><div class="bag-empty"><b>Your bag is empty</b>Find a piece you love and add it here.<br><a class="more" href="../website/shop.html" style="margin-top:18px">Shop all <span>⟶</span></a></div><div class="bag-list"></div></div>
+  <div class="bag-foot"><div class="sub"><span>Subtotal</span><span>Prices at launch</span></div><button class="btn full" data-checkout>Checkout</button><button class="cont" data-close>Continue shopping</button></div>
 </aside>
 <div class="lb" aria-hidden="true"><button class="nav prev" aria-label="Previous">‹</button><div class="frame"><img alt=""></div><button class="nav next" aria-label="Next">›</button></div>
 <dialog class="pop" id="pop">

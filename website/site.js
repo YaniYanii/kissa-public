@@ -18,8 +18,16 @@
 
   /* waitlist dialog: once per visitor after some scrolling, or from any "join" button */
   const pop = $("#pop");
-  const showPop = () => { if (pop && !pop.open && pop.showModal) { closeAll(); pop.showModal(); store.set("kissa-popup", "1"); } };
+  const popH = pop && $("h2", pop), popP = pop && $("p", pop), popDef = pop && [popH.textContent, popP.textContent];
+  const showPop = (msg) => {
+    if (!pop || !pop.showModal) { location.href = "../website/index.html#waitlist"; return; }
+    if (pop.open) return;
+    const m = msg || popDef; popH.textContent = m[0]; popP.textContent = m[1];
+    closeAll(); pop.showModal(); store.set("kissa-popup", "1");
+  };
   $$("[data-join]").forEach((b) => b.addEventListener("click", (e) => { e.preventDefault(); showPop(); }));
+  $$("[data-checkout]").forEach((b) => b.addEventListener("click", (e) => { e.preventDefault();
+    showPop(["Checkout opens at launch", "KISSA isn't open for orders yet. Join the waitlist and we'll tell you the moment your bag can be checked out."]); }));
   if (pop) {
     $$("[data-pop-close]", pop).forEach((b) => b.addEventListener("click", () => pop.close()));
     pop.addEventListener("click", (e) => { if (e.target === pop) pop.close(); });
@@ -156,7 +164,13 @@
     };
     gal();
     $(".gal", pp).addEventListener("scroll", (e) => { const g = e.target, i = Math.round(g.scrollLeft / g.clientWidth); $$(".gdots i", pp).forEach((d, j) => d.classList.toggle("on", i === j)); }, { passive: true });
-    $$(".sizes button", pp).forEach((b) => b.addEventListener("click", () => { $$(".sizes button", pp).forEach((x) => x.classList.remove("on")); b.classList.add("on"); }));
+    const note = $(".cta-note", pp), noteDef = note.textContent;
+    $$(".sizes button", pp).forEach((b) => b.addEventListener("click", () => { $$(".sizes button", pp).forEach((x) => x.classList.remove("on")); b.classList.add("on"); $(".sizes", pp).classList.remove("err"); note.classList.remove("err"); note.textContent = noteDef; }));
+    $("[data-add]", pp).addEventListener("click", () => {
+      const s = $(".sizes button.on", pp);
+      if (!s) { $(".sizes", pp).classList.add("err"); note.classList.add("err"); note.textContent = "Please choose a size."; return; }
+      window.kissaAdd(item.id, c, s.textContent); open("#bag");
+    });
     const sheet = $(".sheet");
     $("[data-size-guide]", pp).addEventListener("click", () => { sheet.classList.add("on"); scrim.classList.add("on"); });
     $$("[data-sheet-close]").forEach((b) => b.addEventListener("click", () => { sheet.classList.remove("on"); scrim.classList.remove("on"); }));
@@ -164,4 +178,38 @@
     const more = $("[data-cards-more]");
     if (more) { more.innerHTML = K.ITEMS.filter((i) => i.line === item.line && i.id !== item.id).map(cardHTML).join(""); wireCards(more); }
   }
+
+  /* bag (kept in this browser until launch) */
+  const BAG = "kissa-bag";
+  const getBag = () => { try { return JSON.parse(store.get(BAG)) || []; } catch (e) { return []; } };
+  const saveBag = (b) => { store.set(BAG, JSON.stringify(b)); renderBag(); };
+  window.kissaAdd = (id, colour, size) => {
+    const b = getBag(), f = b.find((x) => x.id === id && x.colour === colour && x.size === size);
+    if (f) f.qty += 1; else b.push({ id, colour, size, qty: 1 });
+    saveBag(b);
+  };
+  function renderBag() {
+    const b = getBag().filter((x) => K.ITEMS.some((i) => i.id === x.id));
+    const n = b.reduce((t, x) => t + x.qty, 0);
+    $$(".bagn").forEach((e) => (e.textContent = n));
+    const list = $(".bag-list"), empty = $(".bag-empty"), foot = $(".bag-foot");
+    if (!list) return;
+    empty.style.display = b.length ? "none" : "";
+    foot.style.display = b.length ? "" : "none";
+    list.innerHTML = b.map((x, k) => {
+      const it = K.ITEMS.find((i) => i.id === x.id), ph = it.photos && it.photos[x.colour];
+      const thumb = ph ? `<img src="${ph[0]}" alt="">` : `<span class="tsw" style="background:${K.COLOURS[x.colour].hex}"></span>`;
+      return `<div class="bi" data-k="${k}"><a class="th" href="../website/product.html?item=${it.id}&colour=${x.colour}">${thumb}</a>
+        <div class="bt"><b>${it.name}</b><span>${K.COLOURS[x.colour].name} · ${x.size}</span>
+        <div class="qty"><button data-q="-1" aria-label="One less">−</button><span>${x.qty}</span><button data-q="1" aria-label="One more">+</button></div></div>
+        <button class="rm" aria-label="Remove ${it.name}">Remove</button></div>`;
+    }).join("");
+    $$(".bi", list).forEach((row) => {
+      const k = +row.dataset.k;
+      $$("[data-q]", row).forEach((q) => q.addEventListener("click", () => { const all = getBag(); all[k].qty += +q.dataset.q; if (all[k].qty < 1) all.splice(k, 1); saveBag(all); }));
+      $(".rm", row).addEventListener("click", () => { const all = getBag(); all.splice(k, 1); saveBag(all); });
+    });
+  }
+  renderBag();
+  addEventListener("storage", (e) => { if (e.key === BAG) renderBag(); });
 })();
