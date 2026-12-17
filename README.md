@@ -1,14 +1,13 @@
 # KISSA site
 
-Public repo: the KISSA website and every image that is meant to be public.
+Public repo: the KISSA website and only the images that are actually published (site + Instagram).
 Descriptions, specs, model sheets and all work files stay in the private kissa repo.
 
 ## Folders
 - `index.html`, `privacy.html`, `thanks.html`: the website pages.
 - `site/`: how the site looks (styles.css = colours, fonts and layout; fonts/).
-- `assets-public/`: public images, in the same order as kissa/assets/approved/:
-  - `brand/logo/`: script logo (svg + transparent png) and the Instagram profile picture.
-  - `collection/<line>/<item>/`: approved garment images.
+- `assets-public/`: published images only, in the same order as kissa/assets/approved/:
+  - `brand/logo/`: script logo used on the site (burgundy + white svg) and the Instagram profile picture.
   - `shoots/<line>-<colour>/`: approved studio shots on models.
   - `content/`: approved mood and detail shots (no models).
   - `instagram/first-posts/`: the finished Instagram carousel slides.
