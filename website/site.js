@@ -27,7 +27,8 @@
   };
   $$("[data-join]").forEach((b) => b.addEventListener("click", (e) => { e.preventDefault(); showPop(); }));
   $$("[data-checkout]").forEach((b) => b.addEventListener("click", (e) => { e.preventDefault();
-    showPop(["Checkout opens at launch", "KISSA isn't open for orders yet. Join the waitlist and we'll tell you the moment your bag can be checked out."]); }));
+    const st = $$(".steps li"); if (st[1]) { st.forEach((x, i) => x.classList.toggle("on", i < 2)); }
+    showPop(["Checkout opens at launch", "KISSA isn't open for orders yet. Join the waitlist and we'll tell you the moment you can complete your order."]); }));
   if (pop) {
     $$("[data-pop-close]", pop).forEach((b) => b.addEventListener("click", () => pop.close()));
     pop.addEventListener("click", (e) => { if (e.target === pop) pop.close(); });
@@ -195,6 +196,18 @@
     const b = getBag().filter((x) => K.ITEMS.some((i) => i.id === x.id));
     const n = b.reduce((t, x) => t + x.qty, 0);
     $$(".bagn").forEach((e) => (e.textContent = n));
+    const co = $("#checkout");
+    if (co) {
+      $(".co-grid", co).style.display = b.length ? "" : "none";
+      $(".co-empty", co).style.display = b.length ? "none" : "";
+      $(".co-items", co).innerHTML = b.map((x) => {
+        const it = K.ITEMS.find((i) => i.id === x.id), ph = it.photos && it.photos[x.colour];
+        const thumb = ph ? `<img src="${ph[0]}" alt="">` : `<span class="tsw" style="background:${K.COLOURS[x.colour].hex}"></span>`;
+        return `<div class="ci"><div class="th">${thumb}</div><div><b>${it.name}</b>
+          <span class="cmeta">${sw(x.colour, false)} ${K.COLOURS[x.colour].name}</span>
+          <span class="cmeta">Size ${x.size} · Qty ${x.qty}</span></div><span class="cp">At launch</span></div>`;
+      }).join("");
+    }
     const list = $(".bag-list"), empty = $(".bag-empty"), foot = $(".bag-foot");
     if (!list) return;
     empty.style.display = b.length ? "none" : "";
