@@ -1,4 +1,4 @@
-# KISSA site
+# KISSA site (public)
 
 Public repo: the KISSA website and only the images that are actually published (site + Instagram).
 Descriptions, specs, model sheets and all work files stay in the private kissa repo.
