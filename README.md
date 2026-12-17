@@ -6,10 +6,10 @@ Descriptions, specs, model sheets and all work files stay in the private kissa r
 ## Folders
 - `website/`: the website: its pages (index, privacy, thanks) and how it looks in the browser (styles.css = colours, fonts and layout; fonts/).
 - `netlify.toml`: settings for Netlify, which puts the website online.
-- `instagram/`: only slides made for Instagram (text slides and crops). Plain photos in posts come straight from `assets-public/`.
 - `assets-public/`: published images only, in the same order as kissa/assets/approved/:
   - `brand/logo/`: script logo used on the site (burgundy + white svg) and the Instagram profile picture.
   - `shoots/<line>-<colour>/`: approved studio shots on models.
-  - `content/`: approved mood and detail shots (no models).
+  - `extras/<line>-<colour>/`: everything else that is published for that colour: mood and detail shots (no models) and text slides.
+  - `extras/colours/`: general colour images.
 
-Images here are web-ready JPG copies of the approved originals (the originals stay in kissa/assets/approved/).
+Images here are web-ready JPG copies of the approved originals (no duplicates: Instagram posts use these same files) (the originals stay in kissa/assets/approved/).
