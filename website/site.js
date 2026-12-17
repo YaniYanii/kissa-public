@@ -64,7 +64,7 @@
   const href = (item, c) => `../website/product.html?item=${item.id}&colour=${c}`;
   window.cardHTML = (item) => {
     const c = item.colours[0], L = K.LINES[item.line];
-    return `<article class="card" data-id="${item.id}"><a href="${href(item, c)}"><div class="pic"><span class="badge">NO POLYESTER</span>${pic(item, c)}</div>
+    return `<article class="card" data-id="${item.id}"><a href="${href(item, c)}"><div class="pic">${pic(item, c)}</div>
       <div class="nm"><span>${item.name}</span></div><div class="sub">${L.fabric}</div></a>
       <div class="sws">${item.colours.map((x, i) => `<button aria-label="${K.COLOURS[x].name}" data-c="${x}">${sw(x, i === 0)}</button>`).join("")}</div></article>`;
   };
@@ -72,7 +72,7 @@
     const item = K.ITEMS.find((i) => i.id === card.dataset.id);
     $$(".sws button", card).forEach((b) => b.addEventListener("click", () => {
       const c = b.dataset.c;
-      $(".pic", card).innerHTML = `<span class="badge">NO POLYESTER</span>${pic(item, c)}`;
+      $(".pic", card).innerHTML = `${pic(item, c)}`;
       $("a", card).href = href(item, c);
       $$(".sw", card).forEach((s) => s.classList.remove("on")); $(".sw", b).classList.add("on");
     }));
