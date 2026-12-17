@@ -202,14 +202,24 @@
       const it = K.ITEMS.find((i) => i.id === x.id), ph = it.photos && it.photos[x.colour];
       const thumb = ph ? `<img src="${ph[0]}" alt="">` : `<span class="tsw" style="background:${K.COLOURS[x.colour].hex}"></span>`;
       return `<div class="bi" data-k="${k}"><a class="th" href="../website/product.html?item=${it.id}&colour=${x.colour}">${thumb}</a>
-        <div class="bt"><b>${it.name}</b><span>${K.COLOURS[x.colour].name} · ${x.size}</span>
-        <div class="qty"><button data-q="-1" aria-label="One less">−</button><span>${x.qty}</span><button data-q="1" aria-label="One more">+</button></div></div>
+        <div class="bt"><b>${it.name}</b>
+        <div class="bsw">${it.colours.map((cc) => `<button data-col="${cc}" aria-label="${K.COLOURS[cc].name}" title="${K.COLOURS[cc].name}">${sw(cc, cc === x.colour)}</button>`).join("")}</div>
+        <div class="bctl"><label class="bsize">Size <select aria-label="Size">${["XS", "S", "M", "L"].map((z) => `<option${z === x.size ? " selected" : ""}>${z}</option>`).join("")}</select></label>
+        <div class="qty"><button data-q="-1" aria-label="One less">−</button><span>${x.qty}</span><button data-q="1" aria-label="One more">+</button></div></div></div>
         <button class="rm" aria-label="Remove ${it.name}">Remove</button></div>`;
     }).join("");
     $$(".bi", list).forEach((row) => {
       const k = +row.dataset.k;
       $$("[data-q]", row).forEach((q) => q.addEventListener("click", () => { const all = getBag(); all[k].qty += +q.dataset.q; if (all[k].qty < 1) all.splice(k, 1); saveBag(all); }));
       $(".rm", row).addEventListener("click", () => { const all = getBag(); all.splice(k, 1); saveBag(all); });
+      const change = (key, val) => {
+        const all = getBag(), cur = all[k]; cur[key] = val;
+        const twin = all.findIndex((y, j) => j !== k && y.id === cur.id && y.colour === cur.colour && y.size === cur.size);
+        if (twin > -1) { all[twin].qty += cur.qty; all.splice(k, 1); }
+        saveBag(all);
+      };
+      $$("[data-col]", row).forEach((cb) => cb.addEventListener("click", () => change("colour", cb.dataset.col)));
+      $("select", row).addEventListener("change", (e) => change("size", e.target.value));
     });
   }
   renderBag();
