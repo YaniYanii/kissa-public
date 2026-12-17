@@ -4,8 +4,8 @@ Public repo (YaniYanii/kissa-public): the KISSA website and only the images that
 Descriptions, specs, model sheets and all work files stay in the private kissa repo.
 
 ## Folders
-- `index.html`, `privacy.html`, `thanks.html`: the website pages.
-- `website/`: how the website looks in the browser (styles.css = colours, fonts and layout; fonts/).
+- `website/`: the website: its pages (index, privacy, thanks) and how it looks in the browser (styles.css = colours, fonts and layout; fonts/).
+- `netlify.toml`: settings for Netlify, which puts the website online.
 - `instagram/`: only slides made for Instagram (text slides and crops). Plain photos in posts come straight from `assets-public/`.
 - `assets-public/`: published images only, in the same order as kissa/assets/approved/:
   - `brand/logo/`: script logo used on the site (burgundy + white svg) and the Instagram profile picture.

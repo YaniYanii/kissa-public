@@ -1,0 +1,19 @@
+# Netlify settings for the KISSA website.
+# The pages live in website/, the images in assets-public/.
+[build]
+  publish = "."
+
+[[redirects]]
+  from = "/"
+  to = "/website/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/privacy"
+  to = "/website/privacy.html"
+  status = 200
+
+[[redirects]]
+  from = "/thanks"
+  to = "/website/thanks.html"
+  status = 200
