@@ -157,6 +157,7 @@
       $(".gal", pp).innerHTML = photos ? photos.map((s, i) => `<button><img src="${s}" alt="${item.name} in ${K.COLOURS[c].name}, photo ${i + 1}"></button>`).join("")
         : `<button style="position:relative">${placeholder(item, c)}</button>`;
       $(".gdots", pp).innerHTML = (photos || [1]).map((_, i) => `<i class="${i ? "" : "on"}"></i>`).join("");
+      { const gEl = $(".gal", pp); gEl.style.scrollBehavior = "auto"; gEl.scrollLeft = 0; gEl.style.scrollBehavior = ""; }
       if (photos) $$(".gal button", pp).forEach((b, i) => b.addEventListener("click", () => openLb(photos, i)));
       $(".colname", pp).textContent = K.COLOURS[c].name;
       const m = photos && item.model && K.MODELS[item.model[c]];
