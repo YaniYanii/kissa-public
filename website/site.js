@@ -159,6 +159,8 @@
       $(".gdots", pp).innerHTML = (photos || [1]).map((_, i) => `<i class="${i ? "" : "on"}"></i>`).join("");
       if (photos) $$(".gal button", pp).forEach((b, i) => b.addEventListener("click", () => openLb(photos, i)));
       $(".colname", pp).textContent = K.COLOURS[c].name;
+      const m = photos && item.model && K.MODELS[item.model[c]];
+      $(".model-note", pp).textContent = m ? `The model is ${m.height} cm tall and wears size ${m.size}.` : "";
       $(".big-sws", pp).innerHTML = item.colours.map((x) => `<button data-c="${x}" aria-label="${K.COLOURS[x].name}">${sw(x, x === c)}</button>`).join("");
       $$(".big-sws button", pp).forEach((b) => b.addEventListener("click", () => { c = b.dataset.c; history.replaceState(null, "", `?item=${item.id}&colour=${c}`); gal(); }));
     };

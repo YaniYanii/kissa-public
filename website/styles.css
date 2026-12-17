@@ -71,7 +71,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .bag-body{flex:1;overflow-y:auto;padding:20px}
 .bag-empty{text-align:center;padding:50px 10px;color:var(--muted)}
 .bag-empty b{display:block;color:var(--ink);font-size:20px;margin-bottom:8px}
-.bag-foot{border-top:1px solid var(--line);padding:16px 20px 24px}
+.bag-foot{border-top:1px solid var(--line);padding:16px 20px 88px}
 
 /* buttons */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 28px;font-weight:600;font-size:15px;text-decoration:none;border:1.5px solid var(--ink);background:var(--ink);color:#fff;transition:background .2s,color .2s}
@@ -294,7 +294,10 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .fabintro .pic img{width:100%;height:100%;object-fit:cover;aspect-ratio:4/3;display:block}
 .fabintro .t{padding:40px 22px 46px}
 .fabintro .k,.pagehero .k{display:block;font-size:11px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--burgundy);margin-bottom:14px}
-.fabintro h2{font-size:clamp(30px,4.2vw,48px);line-height:1.04;font-weight:500;letter-spacing:-.015em;color:var(--ink);max-width:14ch}
+.fabintro h2{font-size:clamp(46px,6.4vw,84px);line-height:.95;font-weight:400;letter-spacing:-.03em;color:var(--burgundy)}
+.fabintro h2 small{display:block;font-size:clamp(17px,1.6vw,21px);font-weight:400;letter-spacing:0;color:var(--ink);margin-bottom:10px}
+.model-note{font-size:13px;color:var(--muted);margin-top:10px}
+.model-note:empty{display:none}
 .fabintro p{font-size:16px;line-height:1.55;color:#5b5354;margin:16px 0 24px;max-width:38ch}
 .fabintro ul{list-style:none;border-top:1px solid rgba(100,49,62,.18);margin-bottom:26px}
 .fabintro li{display:flex;flex-direction:column;gap:2px;padding:13px 0;border-bottom:1px solid rgba(100,49,62,.18)}

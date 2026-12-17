@@ -60,5 +60,11 @@ window.KISSA = (() => {
     "top-short": "Short", "top-long": "Long",
     "bottom-long": "Long", "bottom-medium": "Medium", "bottom-shorts": "Shorts",
   };
-  return { COLOURS, LINES, ITEMS, PIECES };
+  // model in the photos of each colour, and her height and size (from the model cards)
+  const MODELS = { anna: { height: 174, size: "S" }, mary: { height: 170, size: "XS" } };
+  ITEMS.filter((i) => i.line === "gabriela").forEach((i) => {
+    Object.keys(i.photos).forEach((c) => i.photos[c].push(P + c + "/details/velour-closeup-" + c + ".jpg"));
+    i.model = { burgundy: "anna", "powder-pink": "mary", black: "mary" };
+  });
+  return { COLOURS, LINES, ITEMS, PIECES, MODELS };
 })();
