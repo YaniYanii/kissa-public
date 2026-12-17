@@ -1,11 +1,11 @@
-# KISSA site (public)
+# KISSA public
 
-Public repo: the KISSA website and only the images that are actually published (site + Instagram).
+Public repo (YaniYanii/kissa-public): the KISSA website and only the images that are actually published (site + Instagram).
 Descriptions, specs, model sheets and all work files stay in the private kissa repo.
 
 ## Folders
 - `index.html`, `privacy.html`, `thanks.html`: the website pages.
-- `site/`: how the site looks (styles.css = colours, fonts and layout; fonts/).
+- `website/`: how the website looks in the browser (styles.css = colours, fonts and layout; fonts/).
 - `assets-public/`: published images only, in the same order as kissa/assets/approved/:
   - `brand/logo/`: script logo used on the site (burgundy + white svg) and the Instagram profile picture.
   - `shoots/<line>-<colour>/`: approved studio shots on models.
