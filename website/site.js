@@ -355,7 +355,7 @@ function end(){h.classList.add('ended')}
 if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){end();return}
 v.addEventListener('ended',function(){setTimeout(end,300)});v.addEventListener('error',end,true);
 /* scrolled away and back up: show the photo instead of the video */
-function photo(){v.pause();h.classList.add('photo','ended');if(matchMedia('(min-width:900px)').matches){var e=function(){v.currentTime=Math.max(0,v.duration-0.05)};v.readyState>0?e():v.addEventListener('loadedmetadata',e,{once:true})}}
+function photo(){v.pause();h.classList.add('photo','ended');if(matchMedia('(min-width:600px)').matches){var e=function(){v.currentTime=Math.max(0,v.duration-0.05)};v.readyState>0?e():v.addEventListener('loadedmetadata',e,{once:true})}}
 var K='kissa-hero-seen',left=false;try{if(sessionStorage.getItem(K)){photo();return}}catch(e){}
 function seen(){try{sessionStorage.setItem(K,'1')}catch(e){}}
 window.addEventListener('pagehide',seen);
