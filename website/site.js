@@ -74,19 +74,25 @@
     const stripe = item.line === "lina" ? `<span class="stripes"><i style="background:${c === "burgundy" ? K.COLOURS["ballet-slipper"].hex : K.COLOURS.burgundy.hex}"></i><i style="background:${c === "burgundy" ? K.COLOURS["ballet-slipper"].hex : K.COLOURS.burgundy.hex}"></i></span>` : "";
     return `<div class="ph-box tex-jersey" style="background-color:${hex};color:${dark ? "#fff" : "#4F2631"}">${stripe}<span class="soon">Photos coming soon</span></div>`;
   };
-  const pic = (item, c) => item.photos && item.photos[c] ? `<img src="${item.photos[c][0]}" alt="${item.name} in ${K.COLOURS[c].name}" loading="lazy">` : placeholder(item, c);
+  const pic = (item, c, main) => item.photos && item.photos[c] ? `<img src="${rot(item, c, main)[0]}" alt="${item.name} in ${K.COLOURS[c].name}" loading="lazy">` : placeholder(item, c);
   const href = (item, c) => `../website/product.html?item=${item.id}&colour=${c}`;
   /* Shop grid cards: browse the colour's photos with arrows / swipe before opening the product (Yana 12-21 05:27) */
-  const slides = (item, c) => {
-    const ph = item.photos && item.photos[c];
-    if (!ph || ph.length < 2) return pic(item, c);
+  /* colour switch on a card: each card of the same item starts that colour on a different photo (Yana 12-21 05:51) */
+  const rot = (item, c, main) => {
+    const ph = item.photos && item.photos[c]; if (!ph || !main || main === c) return ph;
+    const n = item.colours.length, k = ((item.colours.indexOf(main) - item.colours.indexOf(c)) % n + n) % n % ph.length;
+    return [...ph.slice(k), ...ph.slice(0, k)];
+  };
+  const slides = (item, c, main) => {
+    const ph = rot(item, c, main);
+    if (!ph || ph.length < 2) return pic(item, c, main);
     return `<div class="cs">${ph.map((p, i) => `<img src="${p}" alt="${item.name} in ${K.COLOURS[c].name}, photo ${i + 1}" loading="lazy">`).join("")}</div>
       <span class="ca prev" role="button" aria-label="Previous photo" hidden><svg viewBox="0 0 12 24"><path d="M10 3 L3 12 L10 21"/></svg></span><span class="ca next" role="button" aria-label="Next photo"><svg viewBox="0 0 12 24"><path d="M2 3 L9 12 L2 21"/></svg></span>
       <span class="cdots">${ph.map((_, i) => `<i${i ? "" : ' class="on"'}></i>`).join("")}</span>`;
   };
   window.cardHTML = (item, c, slide) => {
     c = c || item.colours[0]; const L = K.LINES[item.line];
-    return `<article class="card${slide ? " slide" : ""}" data-id="${item.id}"><a href="${href(item, c)}"><div class="pic">${slide ? slides(item, c) : pic(item, c)}</div>
+    return `<article class="card${slide ? " slide" : ""}" data-id="${item.id}" data-main="${c}"><a href="${href(item, c)}"><div class="pic">${slide ? slides(item, c) : pic(item, c)}</div>
       <div class="nm"><span>${item.name}</span></div><div class="sub">${L.fabric}</div></a>
       <div class="sws">${item.colours.map((x) => `<button aria-label="${K.COLOURS[x].name}" data-c="${x}">${sw(x, x === c)}</button>`).join("")}</div></article>`;
   };
@@ -100,10 +106,22 @@
       const ia = ORDER.indexOf(a.id), ib = ORDER.indexOf(b.id);
       return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib) || K.ITEMS.indexOf(a) - K.ITEMS.indexOf(b);
     });
-    return items.flatMap((item, k) => {
-      const r = k % item.colours.length;
-      return [...item.colours.slice(r), ...item.colours.slice(0, r)].map((c) => ({ item, c }));
+    /* spread (Yana 12-21 05:51, Claude's pick): first every item once, then their 2nd colours, then 3rd, so the same piece never sits next to itself */
+    /* each item's colour order is rotated so neighbours in the grid differ in colour and first colours stay balanced */
+    const used = {}, rows = [];
+    items.forEach((item, k) => {
+      const n = item.colours.length, prev = rows[k - 1] || [];
+      let best = null, bs = Infinity;
+      for (let r = 0; r < n; r++) {
+        const o = [...item.colours.slice(r), ...item.colours.slice(0, r)];
+        const sc = k === 0 ? r : o.reduce((a, c, j) => a + (c === prev[j] ? 10 : 0), 0) + (used[o[0]] || 0);
+        if (sc < bs) { bs = sc; best = o; }
+      }
+      used[best[0]] = (used[best[0]] || 0) + 1; rows.push(best);
     });
+    const out = [], max = Math.max(...rows.map((r) => r.length));
+    for (let j = 0; j < max; j++) items.forEach((item, k) => { if (rows[k][j]) out.push({ item, c: rows[k][j] }); });
+    return out;
   };
   const wireSlide = (card) => {
     const cs = $(".cs", card); if (!cs) return;
@@ -120,7 +138,8 @@
     const item = K.ITEMS.find((i) => i.id === card.dataset.id);
     $$(".sws button", card).forEach((b) => b.addEventListener("click", () => {
       const c = b.dataset.c;
-      $(".pic", card).innerHTML = card.classList.contains("slide") ? slides(item, c) : `${pic(item, c)}`;
+      const main = card.dataset.main;
+      $(".pic", card).innerHTML = card.classList.contains("slide") ? slides(item, c, main) : `${pic(item, c, main)}`;
       wireSlide(card);
       $("a", card).href = href(item, c);
       $$(".sw", card).forEach((s) => s.classList.remove("on")); $(".sw", b).classList.add("on");
@@ -179,7 +198,7 @@
       : `${svg(v)}<span>${K.PIECES[v]}${v === "bottom-medium" ? ' <span class="c">to the knee</span>' : ""}`;
     const chipName = (k, v) => k === "line" ? K.LINES[v].name : k === "colour" ? K.COLOURS[v].name : (v.startsWith("top") ? K.PIECES[v] + " top" : K.PIECES[v] + (v === "bottom-shorts" ? "" : " bottom"));
     const render = () => {
-      $(".filters", shop).innerHTML = '<div class="fcols">' + GROUPS.map((g) => `<div class="fcol"><h3>${g.title}</h3>${g.opts.map((v) => {
+      $(".filters", shop).innerHTML = '<div class="flab"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14"/><circle cx="7" cy="5" r="1.8"/><circle cx="13" cy="10" r="1.8"/><circle cx="9" cy="15" r="1.8"/></svg>Filter by</div><div class="fcols">' + GROUPS.map((g) => `<div class="fcol"><h3>${g.title}</h3>${g.opts.map((v) => {
         const n = CARDS.filter((e) => match(e, g.key) && g.test(e, v)).length, on = sel[g.key].has(v);
         const sw = g.key === "line" ? `<span class="fsw tex-jersey" style="background-color:${v === "gabriela" ? "#64313E" : v === "mila" ? "#8a5a66" : "#64313E"};${v === "lina" ? "background-image:linear-gradient(90deg,transparent 40%,#F3D6D7 40% 48%,transparent 48% 54%,#F3D6D7 54% 62%,transparent 62%)" : ""}"></span>` : "";
         return `<button class="opt${on ? " on" : ""}" data-k="${g.key}" data-v="${v}" ${!n && !on ? "disabled" : ""}><span class="tick"></span>${sw}${label(g, v)} <span class="c">(${n})</span></span>${g.key === "line" ? "</span>" : ""}</button>`;
@@ -270,7 +289,7 @@
     $$("[data-sheet-close]").forEach((b) => b.addEventListener("click", () => { sheet.classList.remove("on"); scrim.classList.remove("on"); }));
     scrim.addEventListener("click", () => sheet.classList.remove("on"));
     const more = $("[data-cards-more]");
-    if (more) { more.innerHTML = K.ITEMS.filter((i) => i.line === item.line && i.id !== item.id).map(cardHTML).join(""); wireCards(more); }
+    if (more) { more.innerHTML = K.ITEMS.filter((i) => i.line === item.line && i.id !== item.id).map((i) => cardHTML(i)).join(""); wireCards(more); }
   }
 
   /* bag (kept in this browser until launch) */

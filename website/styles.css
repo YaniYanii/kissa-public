@@ -382,7 +382,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .comp-note{font-size:12px;color:var(--muted);margin-top:8px}
 
 /* embossed header logo */
-.hdr .logo img{filter:drop-shadow(0 1px 0 #fff) drop-shadow(0 2px 1.5px rgba(79,38,49,.45)) drop-shadow(0 -1px 0 rgba(79,38,49,.15))}
+.dh .dlogo img{height:34px;width:auto}
+.hdr .logo img,.dh .dlogo img{filter:drop-shadow(0 1px 0 #fff) drop-shadow(0 2px 1.5px rgba(79,38,49,.45)) drop-shadow(0 -1px 0 rgba(79,38,49,.15))}
 
 /* hero video: plays once and stops on its last frame (KISSA wall); Shop now fades in after */
 .hero-v .vid{position:relative;overflow:hidden;min-height:0;background:#E9E2DA}
@@ -516,3 +517,12 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 /* centred Kissa tile: one copy per screen size (Yana 12-21 05:35) */
 .wall .w-dk{display:none}
 @media(min-width:900px){.wall .w-ph{display:none}.wall .w-dk{display:block}}
+/* hero: white Kissa logo raised + Shop now with a soft shadow (Yana 12-21 05:55) */
+.hero .over .script{filter:drop-shadow(0 1px 0 rgba(255,255,255,.55)) drop-shadow(0 2px 2px rgba(41,20,28,.55)) drop-shadow(0 6px 14px rgba(41,20,28,.35))}
+.hero .over .btn{box-shadow:0 2px 4px rgba(41,20,28,.22),0 10px 24px rgba(41,20,28,.30)}
+/* filter label above the filter buttons + "Shop by" in the menu (Yana 12-21 05:55) */
+.filters{flex-wrap:wrap}
+.fcols{display:flex;flex:1 0 100%;overflow-x:auto}
+.flab{flex:0 0 100%;display:flex;align-items:center;gap:8px;font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#7a6b70;margin:0 0 10px}
+.flab svg{width:16px;height:16px;fill:#fff;stroke:#4F2631;stroke-width:1.4}
+.m-lab{font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#8a7c80;padding:22px 0 2px}
