@@ -13,7 +13,7 @@ window.KISSA = (() => {
       fabricText: "Organic cotton velour, 100% cotton including the backing. No polyester, no elastane. About 260 g/m², with a soft sheen.",
       photo: P + "burgundy/on-models/anna-sitting-v2.jpg" },
     mila: { name: "Mila", fabric: "Cotton jersey",
-      fabricText: "Thin, matte organic cotton jersey: 90% organic cotton, 10% elastane. No polyester. Light, soft and opaque.",
+      fabricText: "Thin, matte organic cotton jersey: 90% organic cotton, 10% elastane. Polyester-free fabric. Light, soft and opaque.",
       photo: null },
     lina: { name: "Lina", fabric: "Striped cotton jersey",
       fabricText: "The Mila jersey (90% organic cotton, 10% elastane, no polyester) with two thin contrast stripes.",
@@ -43,7 +43,7 @@ window.KISSA = (() => {
         black: g("black", "on-models/mary-shorts-front-v1.jpg", "on-models/mary-shorts-back-v1.jpg") },
       summary: "Very short, very flared A-line velour shorts in the early-2000s tracksuit style. Fitted at the waist and hips, then opening wide like a little skirt. Rise just below the navel, a smooth 6 cm velour waistband, a thin flat drawstring tied in a small natural bow with two engraved champagne-gold aglets, and a hem that curves up toward the outer side of each leg. Worn as a set with the Gabriela Jacket in the same colour." },
     { id: "mila-hoodie", name: "Mila Hoodie", line: "mila", piece: "top-long", colours: ["burgundy", "ballet-slipper", "black"],
-      photos: { burgundy: m("burgundy", "details/hoodie-back-closeup.jpg", "details/hoodie-front-closeup.jpg", "details/hoodie-front-knees-closeup.jpg", "on-models/sara-shorts-hoodie-front-v1.jpg"),
+      photos: { burgundy: m("burgundy", "details/hoodie-back-closeup.jpg", "details/still-hoodie-chair-v1.jpg", "details/hoodie-front-closeup.jpg", "details/hoodie-front-knees-closeup.jpg", "on-models/sara-shorts-hoodie-front-v1.jpg"),
         "ballet-slipper": m("ballet-slipper", "details/hoodie-front-closeup.jpg", "on-models/sara-pants-hoodie-cat-back-v1.jpg", "details/hoodie-back-closeup.jpg", "on-models/sara-pants-openhoodie-front-v1.jpg"),
         black: m("black", "details/hoodie-front-closeup.jpg", "details/hoodie-28-closeup.jpg", "on-models/mary-hoodie-pants-back-v1.jpg", "details/hoodie-back-closeup.jpg") },
       summary: "Fitted, cropped zip hoodie in thin, light, matte cotton jersey, like a thin long-sleeve t-shirt, not a sweatshirt. It hugs the body and ends at or just above the waist. Small, close-fitting hood, one full-length zip dyed in the fabric colour, long fitted sleeves to the base of the thumb." },
@@ -51,7 +51,7 @@ window.KISSA = (() => {
       photos: { burgundy: m("burgundy", "details/vbra-back-closeup.jpg", "details/vbra-front-closeup.jpg"),
         "ballet-slipper": m("ballet-slipper", "details/vbra-back-closeup.jpg", "on-models/sara-leggings-vbra-front-v1.jpg"),
         black: m("black", "details/vbra-back-closeup.jpg", "details/vbra-front-closeup.jpg", "on-models/mary-shorts-vbra-front-v1.jpg"),
-        white: m("burgundy", "on-models/sara-shorts-white-vbra-front-v1.jpg", "details/white-vbra-front-closeup.jpg", "on-models/sara-shorts-white-vbra-back-v1.jpg") },
+        white: [S + "mila/white/details/still-vbra-hanger-v1.jpg"].concat(m("burgundy", "on-models/sara-shorts-white-vbra-front-v1.jpg", "details/white-vbra-front-closeup.jpg", "on-models/sara-shorts-white-vbra-back-v1.jpg")) },
       summary: "Sports bra for light training in thin, matte cotton jersey, lined with cotton, with thin removable pads. A moderate V neckline, a smooth under-band, thin adjustable straps crossing at the back." },
     { id: "mila-bra-crossback", name: "Mila Crossback Bra", line: "mila", piece: "top-short", colours: ["burgundy", "ballet-slipper", "black", "white"],
       photos: { burgundy: m("burgundy", "on-models/sara-leggings-crossback-back-v1.jpg", "details/crossback-front-closeup.jpg", "details/crossback-kneel-closeup.jpg"),
@@ -79,8 +79,8 @@ window.KISSA = (() => {
         "ballet-slipper": [...l("ballet-slipper", "on-models/anna-lying-side-v1.jpg"), S + "mixed/details/anna-sara-lina-earphones-crop.jpg", ...l("ballet-slipper", "details/strapless-back-closeup.jpg")] },
       summary: "Short, fitted strapless top in thin, matte cotton jersey, made in a double layer. Cropped just below the bust, with two thin vertical stripes down each side and a grip line inside the top edge." },
     { id: "lina-pants", name: "Lina Pants", line: "lina", piece: "bottom-long", colours: ["burgundy", "ballet-slipper"],
-      photos: { burgundy: l("burgundy", "details/pants-back-closeup.jpg", "on-models/sara-stretch-front-v1.jpg", "on-models/sara-sandals-side-v1.jpg"),
-        "ballet-slipper": l("ballet-slipper", "on-models/anna-cat-front-v1.jpg", "on-models/anna-back-claw-clip-v1.jpg", "details/pants-back-closeup.jpg") },
+      photos: { burgundy: l("burgundy", "details/still-pants-rail-v1.jpg", "details/pants-back-closeup.jpg", "on-models/sara-stretch-front-v1.jpg", "on-models/sara-sandals-side-v1.jpg").concat(S + "mixed/details/lina-pants-still-bench-v1.jpg"),
+        "ballet-slipper": [S + "lina/ballet-slipper/on-models/anna-cat-front-v1.jpg", S + "mixed/details/lina-stripes-detail-v1.jpg"].concat(l("ballet-slipper", "on-models/anna-back-claw-clip-v1.jpg", "details/pants-back-closeup.jpg"), S + "mixed/details/lina-pants-still-bench-v1.jpg") },
       summary: "Cropped, fitted flare pants in thin, matte cotton jersey, in early-2000s style. Low-mid rise, fitted to the knee, then a gentle flare to a cropped hem at about mid-calf. Two thin parallel stripes down the outer side of each leg." },
   ];
   const PIECES = {
@@ -88,7 +88,7 @@ window.KISSA = (() => {
     "bottom-long": "Long", "bottom-medium": "Medium", "bottom-shorts": "Shorts",
   };
   // model in the photos of each colour, and her height and size (from the model cards)
-  const MODELS = { anna: { height: 174, size: "S" }, mary: { height: 170, size: "XS" }, sara: { height: 172, size: "S" } };
+  const MODELS = { anna: { height: 172, size: "S" }, mary: { height: 170, size: "XS" }, sara: { height: 172, size: "S" } };
   ITEMS.filter((i) => i.line === "mila").forEach((i) => { i.model = { burgundy: "sara", "ballet-slipper": "sara", black: "mary", white: "sara" }; });
   ITEMS.filter((i) => i.line === "lina").forEach((i) => { i.model = { burgundy: "sara", "ballet-slipper": "anna" }; });
   ITEMS.filter((i) => i.line === "gabriela").forEach((i) => {
