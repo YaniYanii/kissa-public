@@ -12,9 +12,11 @@
   $$("[data-close]").forEach((b) => b.addEventListener("click", closeAll));
   scrim.addEventListener("click", closeAll);
   document.addEventListener("keydown", (e) => { if (e.key === "Escape") { closeAll(); closeLb(); } });
-  function resetMenu() { $$(".panel.sub").forEach((p) => p.classList.remove("on")); const m = $(".panel.main"); if (m) m.classList.remove("away"); }
-  $$("[data-sub]").forEach((b) => b.addEventListener("click", () => { $(".panel.main").classList.add("away"); $("#" + b.dataset.sub).classList.add("on"); }));
-  $$("[data-back]").forEach((b) => b.addEventListener("click", resetMenu));
+  /* menu groups open in place, one at a time */
+  function resetMenu() { $$("[data-acc]").forEach((b) => b.setAttribute("aria-expanded", "false")); }
+  $$("[data-acc]").forEach((b) => b.addEventListener("click", () => {
+    const was = b.getAttribute("aria-expanded") === "true"; resetMenu(); b.setAttribute("aria-expanded", was ? "false" : "true");
+  }));
 
   /* waitlist dialog: once per visitor after some scrolling, or from any "join" button */
   const pop = $("#pop");
@@ -138,6 +140,7 @@
   }
 
   /* home: product cards rows */
+  $$("[data-featured]").forEach((el) => { el.innerHTML = el.dataset.featured.split(",").map((id) => K.ITEMS.find((i) => i.id === id)).filter(Boolean).map(cardHTML).join(""); wireCards(el); });
   $$("[data-cards]").forEach((el) => { el.innerHTML = K.ITEMS.filter((i) => i.line === el.dataset.cards).map(cardHTML).join(""); wireCards(el); });
 
   /* product page */
@@ -153,6 +156,24 @@
     $(".coll-l", pp).innerHTML = `<a href="../website/shop.html?line=${item.line}">${L.name} collection</a>`;
     $("[data-fabric]", pp).textContent = L.fabricText + (item.id === "mila-leggings" ? " The leggings use a slightly heavier jersey (about 220–240 g/m²) so they stay opaque." : "");
     $("[data-fit]", pp).textContent = item.summary;
+    const ICONS = {
+      fabric: '<rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 9h16M4 14h16M9 4v16M14 4v16" opacity=".45"/>',
+      band: '<defs><linearGradient id="gF" x1="0" x2="1"><stop offset="0" stop-color="currentColor" stop-opacity=".9"/><stop offset=".45" stop-color="currentColor" stop-opacity=".3"/><stop offset="1" stop-color="currentColor" stop-opacity=".95"/></linearGradient><clipPath id="cT"><ellipse cx="30" cy="8" rx="7" ry="3"/></clipPath></defs><path d="M2 9h13l-1 12.5h-4l-1.5-7-1.5 7H3z" opacity=".45"/><rect x="2" y="9" width="13" height="3" fill="currentColor" fill-opacity=".2"/><g opacity=".8"><path d="M4.2 9.2v2.8"/><path d="M6.4 9.2v2.8"/><path d="M8.6 9.2v2.8"/><path d="M10.8 9.2v2.8"/><path d="M13 9.2v2.8"/></g><path d="M16.6 10.5h3.2M18.6 9l1.5 1.5-1.5 1.5"/><rect x="21.5" y="2" width="17" height="17" rx="1.6"/><g clip-path="url(#cT)"><ellipse cx="30" cy="8" rx="7" ry="3" fill="currentColor" fill-opacity=".5" stroke="none"/><g stroke-width=".6" opacity=".6"><path d="M24.64 6.07v4"/><path d="M27.04 5.28v4"/><path d="M30.00 5.00v4"/><path d="M32.96 5.28v4"/><path d="M35.36 6.07v4"/></g><ellipse cx="30" cy="12" rx="7" ry="3" fill="#fff" stroke-width=".8"/></g><path d="M23 8A7 3 0 0 0 37 8V12A7 3 0 0 1 23 12Z" fill="url(#gF)" stroke-width=".8"/><ellipse cx="30" cy="8" rx="7" ry="3" stroke-width=".8"/><g stroke-width=".6" opacity=".85"><path d="M23.71 9.32v4"/><path d="M25.50 10.30v4"/><path d="M28.31 10.91v4"/><path d="M31.69 10.91v4"/><path d="M34.50 10.30v4"/><path d="M36.29 9.32v4"/></g>',
+      bandbra: '<defs><linearGradient id="gB" x1="0" x2="1"><stop offset="0" stop-color="currentColor" stop-opacity=".9"/><stop offset=".45" stop-color="currentColor" stop-opacity=".3"/><stop offset="1" stop-color="currentColor" stop-opacity=".95"/></linearGradient><clipPath id="cB"><ellipse cx="30" cy="8" rx="7" ry="3"/></clipPath></defs><path d="M2 12C2 8 4 5.5 6 5M6 5C7.6 6.6 8.5 9 8.5 12M8.5 12C8.5 9 9.4 6.6 11 5M11 5C13 5.5 15 8 15 12M6 5V2M11 5V2" opacity=".45"/><rect x="2" y="12" width="13" height="3" fill="currentColor" fill-opacity=".2"/><g opacity=".8"><path d="M4.2 12.2v2.8"/><path d="M6.4 12.2v2.8"/><path d="M8.6 12.2v2.8"/><path d="M10.8 12.2v2.8"/><path d="M13 12.2v2.8"/></g><path d="M16.6 13.5h3.2M18.6 12l1.5 1.5-1.5 1.5"/><rect x="21.5" y="2" width="17" height="17" rx="1.6"/><g clip-path="url(#cB)"><ellipse cx="30" cy="8" rx="7" ry="3" fill="currentColor" fill-opacity=".5" stroke="none"/><g stroke-width=".6" opacity=".6"><path d="M24.64 6.07v4"/><path d="M27.04 5.28v4"/><path d="M30.00 5.00v4"/><path d="M32.96 5.28v4"/><path d="M35.36 6.07v4"/></g><ellipse cx="30" cy="12" rx="7" ry="3" fill="#fff" stroke-width=".8"/></g><path d="M23 8A7 3 0 0 0 37 8V12A7 3 0 0 1 23 12Z" fill="url(#gB)" stroke-width=".8"/><ellipse cx="30" cy="8" rx="7" ry="3" stroke-width=".8"/><g stroke-width=".6" opacity=".85"><path d="M23.71 9.32v4"/><path d="M25.50 10.30v4"/><path d="M28.31 10.91v4"/><path d="M31.69 10.91v4"/><path d="M34.50 10.30v4"/><path d="M36.29 9.32v4"/></g>',
+      fold: '<path d="M4 6h16v5H4z"/><path d="M4 11c0 2.5 1.2 4 3 4h10c1.8 0 3-1.5 3-4" opacity=".6"/>',
+      zip: '<path d="M12 3v18"/><path d="M10 6h4M10 9h4M10 12h4"/><rect x="9.5" y="14" width="5" height="6" rx="1"/>',
+      cord: '<path d="M10.9 9C8 5 3 5.2 3.3 9c.3 3.6 5 3.4 7.6 1"/><path d="M13.1 9C16 5 21 5.2 20.7 9c-.3 3.6-5 3.4-7.6 1"/><rect x="10.6" y="7.8" width="2.8" height="3" rx="1.1" fill="currentColor" fill-opacity=".3"/><path d="M11.2 10.8C10.2 14 9 16.8 8 19M12.8 10.8c1 3.2 2.2 6 3.2 8.2"/><path d="M8 19.2l-.7 1.8M16 19.2l.7 1.8" stroke-width="2.4"/>',
+      wash: '<path d="M3 7l2 12h14l2-12"/><path d="M3 7c1.5 1.5 3 1.5 4.5 0s3-1.5 4.5 0 3 1.5 4.5 0 3-1.5 4.5 0"/><text x="12" y="16.8" font-size="6.5" font-family="inherit" text-anchor="middle" fill="currentColor" stroke="none">30</text>',
+      nodry: '<rect x="4" y="4" width="16" height="16" rx="1.5"/><circle cx="12" cy="12" r="5"/><path d="M3 3l18 18M21 3L3 21"/>',
+      iron: '<path d="M3 18h17.5c0-5.5-3.5-9-9-9H8M8 9V6.5h9"/><circle cx="12" cy="14.5" r=".9" fill="currentColor" stroke="none"/>',
+      noiron: '<path d="M3 18h17.5c0-5.5-3.5-9-9-9H8M8 9V6.5h9"/><path d="M4 4l16 16M20 4L4 20"/>',
+      pad: '<ellipse cx="8.5" cy="12" rx="4.5" ry="5"/><ellipse cx="15.5" cy="12" rx="4.5" ry="5"/>',
+      grip: '<path d="M4 8c4-3 12-3 16 0"/><path d="M5 11c4-2.5 10-2.5 14 0" stroke-dasharray="1.5 2"/>',
+    };
+    $("[data-care]", pp).innerHTML = item.care.map(([ic, t]) =>
+      `<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[ic]}</svg><span>${t}</span></li>`).join("");
+    $("[data-comp]", pp).innerHTML = item.comp.map(([ic, part, val]) =>
+      `<li><svg viewBox="${ic.startsWith("band") ? "0 0 40 22" : "0 0 24 24"}" fill="none" stroke="currentColor" stroke-width="${ic.startsWith("band") ? 1 : 1.4}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[ic]}</svg><span><b>${part}</b>${val}</span></li>`).join("");
     const gal = () => {
       const photos = item.photos && item.photos[c];
       $(".gal", pp).innerHTML = photos ? photos.map((s, i) => `<button><img src="${s}" alt="${item.name} in ${K.COLOURS[c].name}, photo ${i + 1}"></button>`).join("")
@@ -239,3 +260,15 @@
   renderBag();
   addEventListener("storage", (e) => { if (e.key === BAG) renderBag(); });
 })();
+
+/* hero video end -> show Shop now */
+(function(){var h=document.querySelector('[data-hero-video]');if(!h)return;var v=h.querySelector('video');
+function end(){h.classList.add('ended')}
+if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){end();return}
+v.addEventListener('ended',function(){setTimeout(end,300)});v.addEventListener('error',end,true);
+/* scrolled away and back up: show the photo instead of the video */
+function photo(){v.pause();h.classList.add('photo','ended');if(matchMedia('(min-width:900px)').matches){var e=function(){v.currentTime=Math.max(0,v.duration-0.05)};v.readyState>0?e():v.addEventListener('loadedmetadata',e,{once:true})}}
+var K='kissa-hero-seen',left=false;try{if(sessionStorage.getItem(K)){photo();return}}catch(e){}
+function seen(){try{sessionStorage.setItem(K,'1')}catch(e){}}
+window.addEventListener('pagehide',seen);
+if('IntersectionObserver' in window){new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting){left=true;seen()}else if(left){photo()}})},{threshold:0}).observe(h)}})();
