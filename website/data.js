@@ -1,4 +1,4 @@
-// KISSA catalogue (from approved collection files). Prices hidden until launch.
+// KISSA catalogue (from approved collection files). Prices in USD (Yana 12-22).
 window.KISSA = (() => {
   const P = "../assets-public/shoots/gabriela/";
   const COLOURS = {
@@ -128,5 +128,9 @@ window.KISSA = (() => {
     "lina-strapless": [WASH, DRY, ["iron", "Iron on low, inside out. Not on the silicone line."]],
   };
   ITEMS.forEach((i) => { i.care = CARE_ITEM[i.id] || CARE[i.line]; });
-  return { COLOURS, LINES, ITEMS, PIECES, MODELS };
+  /* prices in USD at Skims level or a little above (Yana 12-22 02:34: "like Skims prices"; Skims checked 12-22: jersey foldover pant 68, foldover capri 64, rib legging 64, cami 48, fleece zip hoodie 98, fleece pant 88) */
+  const PRICES = { "gabriela-jacket": 98, "gabriela-pants": 88, "gabriela-shorts": 52, "mila-hoodie": 88, "mila-pants": 68, "mila-leggings": 62, "mila-shorts": 44, "mila-bra-vneck": 42, "mila-bra-crossback": 42, "lina-pants": 72, "lina-strapless": 46 };
+  ITEMS.forEach((i) => { i.price = PRICES[i.id]; });
+  const money = (n) => "$" + n;
+  return { COLOURS, LINES, ITEMS, PIECES, MODELS, money };
 })();

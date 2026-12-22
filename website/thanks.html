@@ -12,7 +12,7 @@
 <body data-nopop="1">
 
 <div class="top">
-  <div class="bar"><span class="l1">Organic cotton. Polyester-free fabrics.</span><span class="l2">Launching soon <button class="pill" data-join>Join the waitlist</button></span></div>
+  <div class="bar"><span class="l2">15% off your first order <button class="pill" data-join>Join the waitlist</button></span></div>
   <header class="hdr">
     <div class="left">
       <button class="icon-btn burger-btn" data-open="#menu" aria-label="Menu"><span class="burger"></span></button>
@@ -26,14 +26,14 @@
       </nav>
     </div>
     <a class="logo" href="../website/index.html" aria-label="KISSA home"><img src="../assets-public/brand/logo/kissa-logo-script-burgundy.svg" alt="KISSA"></a>
-    <div class="right"><button class="wl" data-join>Waitlist</button><button class="bag-btn" data-open="#bag">Bag<span class="bagn">0</span></button></div>
+    <div class="right"><button class="bag-btn" data-open="#bag">Bag<span class="bagn">0</span></button></div>
   </header>
 </div>
 <main>
 
 <img src="../assets-public/shoots/gabriela/powder-pink/details/mood-powder-pink-v2.jpg" alt="" style="width:100%;height:42vh;object-fit:cover">
 <section class="wrap" style="text-align:center;padding:44px 20px 60px"><h1 style="font-size:40px;font-stretch:85%">You're on the list</h1>
-<p class="lead" style="margin:10px auto 26px;color:#7a6a6d">Thank you. We will email you first when KISSA opens.</p>
+<p class="lead" style="margin:10px auto 26px;color:#7a6a6d">Thank you. We will email you first when KISSA opens in Spring 2027, with your 15% off code.</p>
 <div style="display:flex;flex-direction:column;gap:10px;max-width:340px;margin:0 auto"><a class="btn" href="https://www.instagram.com/kissa.activewear/" target="_blank" rel="noopener">Follow us on Instagram</a><a class="btn line" href="../website/shop.html">Back to the shop</a></div></section>
 </main>
 
@@ -53,6 +53,7 @@
       <div class="m-gap"></div>
       <button class="m-row m-pg strong" data-open="#bag"><b class="bl">My bag (<span class="bagn">0</span>)</b></button>
       <a class="m-row m-pg" href="../website/about.html"><span class="u">About</span></a>
+      <a class="m-row m-pg" href="../website/faq.html"><span class="u">FAQ</span></a>
       <button class="m-row m-pg" data-join>Join the waitlist</button>
       <a class="m-row m-pg" href="../website/index.html#contact"><span class="u">Contact</span></a>
     </div>
@@ -61,13 +62,13 @@
 <aside class="drawer right" id="bag" aria-label="Bag">
   <div class="dh"><b style="font-size:18px">My bag (<span class="bagn">0</span>)</b><button class="x" data-close aria-label="Close">×</button></div>
   <div class="bag-body"><div class="bag-empty"><b>Your bag is empty</b>Find a piece you love and add it here.<br><a class="more" href="../website/shop.html" style="margin-top:18px">Shop all <span>⟶</span></a></div><div class="bag-list"></div></div>
-  <div class="bag-foot"><div class="sub"><span>Subtotal</span><span>Prices at launch</span></div><a class="btn full" href="../website/checkout.html">Checkout</a><button class="cont" data-close>Continue shopping</button></div>
+  <div class="bag-foot"><div class="sub"><span>Subtotal</span><span data-subtotal></span></div><a class="btn full" href="../website/checkout.html">Checkout</a><button class="cont" data-close>Continue shopping</button></div>
 </aside>
 <div class="lb" aria-hidden="true"><button class="nav prev" aria-label="Previous">‹</button><div class="frame"><img alt=""></div><button class="nav next" aria-label="Next">›</button></div>
 <dialog class="pop" id="pop">
   <img src="../assets-public/shoots/gabriela/powder-pink/details/mood-powder-pink-v2.jpg" alt="">
   <div class="in"><button class="close" data-pop-close aria-label="Close">×</button>
-    <h2>Be first to know</h2><p>KISSA launches soon. Join the waitlist for first access.</p>
+    <h2>Get 15% off</h2><p>KISSA launches in Spring 2027. Join the waitlist for first access and 15% off your first order.</p>
     <form class="wform" name="waitlist-popup" method="POST" action="../website/thanks.html" data-netlify="true" netlify-honeypot="company"><input type="hidden" name="form-name" value="waitlist-popup"><p class="hp"><label>Company <input name="company"></label></p><input type="email" name="email" required placeholder="Your email" aria-label="Email"><button class="btn" type="submit">Join</button></form>
     <button class="no" data-pop-close>No thanks</button></div>
 </dialog>

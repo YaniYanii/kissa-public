@@ -526,3 +526,55 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .flab{flex:0 0 100%;display:flex;align-items:center;gap:8px;font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#7a6b70;margin:0 0 10px}
 .flab svg{width:16px;height:16px;fill:#fff;stroke:#4F2631;stroke-width:1.4}
 .m-lab{font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#8a7c80;padding:22px 0 2px}
+
+/* prices (Yana 12-22) */
+.card .nm{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.card .nm .pr{font-weight:500;font-size:13px;color:var(--ink);white-space:nowrap}
+.info .price{margin-top:8px;font-size:18px;font-weight:500;color:var(--ink)}
+.bt .bp{display:block;font-size:13px;color:var(--ink);margin-top:2px}
+.cp{color:var(--ink)}
+
+/* hero headline + two buttons (12-22): appear after the video ends */
+.hero .over .hl{text-align:center;color:#fff;padding:0 22px;text-shadow:0 1px 3px rgba(41,20,28,.45)}
+.hero .over .hl h1{font-size:clamp(30px,8vw,52px);font-weight:700;font-stretch:85%;line-height:1.02;margin:0}
+.hero .over .hl p{font-size:15px;margin:8px 0 0;opacity:.95}
+.hero .over .btns{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+.hero .over .btns .btn.line{background:transparent;color:#fff;border-color:#fff}
+.hero-v .over .hl{color:var(--ink);text-shadow:none}
+.hero-v .over .hl,.hero-v .over .btns .btn{opacity:0;transform:translateY(8px);transition:opacity .8s ease,transform .8s ease;pointer-events:none}
+.hero-v.ended .over .hl,.hero-v.ended .over .btns .btn{opacity:1;transform:none;pointer-events:auto}
+.hero-v .over .btns .btn.line{color:var(--ink);border-color:var(--ink);background:rgba(255,255,255,.35)}
+.hero-v .over .btns .btn.line:hover{background:var(--ink);color:#fff}
+@media(max-width:599px){.hero-v.photo .over .hl{color:#fff;text-shadow:0 1px 3px rgba(41,20,28,.45)}.hero-v.photo .over .btns .btn.line{color:#fff;border-color:#fff;background:transparent}.hero-v.photo .over{gap:16px}}
+.bar{flex-direction:row;justify-content:center}
+
+/* about page (12-22): first line strong, keyword blocks */
+.lead b{font-weight:700;color:var(--ink)}
+.lines2{display:grid;grid-template-columns:1fr;gap:14px;margin-top:14px}
+.lines2 div{border-left:3px solid var(--burgundy);padding:4px 0 4px 16px}
+.lines2 b{display:block;font-size:17px;margin-bottom:2px}
+.lines2 p{color:var(--muted);font-size:14px}
+@media(min-width:900px){.lines2{grid-template-columns:1fr 1fr}}
+.sign{font-weight:600;font-size:20px;margin-top:30px;color:var(--burgundy)}
+
+/* hero headline "written on the wall" (Yana 03:47, option B): visible during the whole video, under COMING SOON / Kissa; buttons only when the video ends */
+.hero-v .over .hl{position:absolute;left:0;right:0;top:47%;opacity:1!important;transform:none!important;color:#6B2D3A;text-shadow:-3px 5px 6px rgba(70,40,35,.28)}
+.hero-v .over .hl h1{font-size:clamp(30px,8.6vw,44px)}
+.hero-v .over .hl p{color:#5a3a3f;text-shadow:none}
+@media(max-width:599px){.hero-v.photo .over .hl{position:static;color:#fff;text-shadow:0 1px 3px rgba(41,20,28,.45)}.hero-v.photo .over .hl p{color:#fff}}
+.hero-v .over .hl h1{font-size:clamp(24px,6.4vw,34px)}.hero-v .over .hl p{font-size:13px}
+
+/* about top: smaller photo (Anna lying, Lina) beside the intro (Yana 04:13) */
+.about-top{display:grid;grid-template-columns:1fr;gap:22px}
+.about-top .ab-pic{aspect-ratio:4/3;overflow:hidden;background:var(--soft)}
+.about-top .ab-pic img{width:100%;height:100%;object-fit:cover;object-position:50% 56%;display:block}
+.about-top .three,.about-top .lines2,.about-top .sign{grid-column:1/-1}
+@media(min-width:900px){.about-top{grid-template-columns:1fr 1fr;gap:48px;align-items:center}}
+@media(max-width:899px){.about-top{padding-top:0}.about-top .ab-pic{margin:0 -20px}}
+
+/* FAQ page (12-22) */
+.faqpage{max-width:760px;margin:0 auto}
+.faqpage h1{font-size:clamp(34px,6vw,48px);font-weight:700;font-stretch:85%}
+.faq-h{font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--burgundy);margin-top:30px}
+.acc.faq{margin-top:6px}
+.acc.faq .body a{color:var(--burgundy)}

@@ -30,7 +30,7 @@
   $$("[data-join]").forEach((b) => b.addEventListener("click", (e) => { e.preventDefault(); showPop(); }));
   $$("[data-checkout]").forEach((b) => b.addEventListener("click", (e) => { e.preventDefault();
     const st = $$(".steps li"); if (st[1]) { st.forEach((x, i) => x.classList.toggle("on", i < 2)); }
-    showPop(["Checkout opens at launch", "KISSA isn't open for orders yet. Join the waitlist and we'll tell you the moment you can complete your order."]); }));
+    showPop(["Checkout opens at launch", "KISSA opens in Spring 2027. Join the waitlist and get 15% off your first order when we launch."]); }));
   if (pop) {
     $$("[data-pop-close]", pop).forEach((b) => b.addEventListener("click", () => pop.close()));
     pop.addEventListener("click", (e) => { if (e.target === pop) pop.close(); });
@@ -93,7 +93,7 @@
   window.cardHTML = (item, c, slide) => {
     c = c || item.colours[0]; const L = K.LINES[item.line];
     return `<article class="card${slide ? " slide" : ""}" data-id="${item.id}" data-main="${c}"><a href="${href(item, c)}"><div class="pic">${slide ? slides(item, c) : pic(item, c)}</div>
-      <div class="nm"><span>${item.name}</span></div><div class="sub">${L.fabric}</div></a>
+      <div class="nm"><span>${item.name}</span><span class="pr">${K.money(item.price)}</span></div><div class="sub">${L.fabric}</div></a>
       <div class="sws">${item.colours.map((x) => `<button aria-label="${K.COLOURS[x].name}" data-c="${x}">${sw(x, x === c)}</button>`).join("")}</div></article>`;
   };
   /* one card per item AND colour (Yana 12-21): Gabriela Pants first (Anna in sunglasses), colours rotate item to item so the grid never looks all one colour */
@@ -241,6 +241,7 @@
     document.title = item.name + " – KISSA";
     $(".tag.l", pp).textContent = L.fabric;
     $("h1", pp).textContent = item.name;
+    $(".price", pp).textContent = K.money(item.price);
     $(".coll-l", pp).innerHTML = `<a href="../website/shop.html?line=${item.line}">${L.name} collection</a>`;
     $("[data-fabric]", pp).textContent = L.fabricText + (item.id === "mila-leggings" ? " The leggings use a slightly heavier jersey (about 220–240 g/m²) so they stay opaque." : "");
     $("[data-fit]", pp).textContent = item.summary;
@@ -304,6 +305,8 @@
   function renderBag() {
     const b = getBag().filter((x) => K.ITEMS.some((i) => i.id === x.id));
     const n = b.reduce((t, x) => t + x.qty, 0);
+    const total = b.reduce((t, x) => t + (K.ITEMS.find((i) => i.id === x.id).price || 0) * x.qty, 0);
+    $$("[data-subtotal]").forEach((e) => (e.textContent = K.money(total)));
     $$(".bagn").forEach((e) => (e.textContent = n));
     const co = $("#checkout");
     if (co) {
@@ -314,7 +317,7 @@
         const thumb = ph ? `<img src="${ph[0]}" alt="">` : `<span class="tsw" style="background:${K.COLOURS[x.colour].hex}"></span>`;
         return `<div class="ci"><div class="th">${thumb}</div><div><b>${it.name}</b>
           <span class="cmeta">${sw(x.colour, false)} ${K.COLOURS[x.colour].name}</span>
-          <span class="cmeta">Size ${x.size} · Qty ${x.qty}</span></div><span class="cp">At launch</span></div>`;
+          <span class="cmeta">Size ${x.size} · Qty ${x.qty}</span></div><span class="cp">${K.money(it.price * x.qty)}</span></div>`;
       }).join("");
     }
     const list = $(".bag-list"), empty = $(".bag-empty"), foot = $(".bag-foot");
@@ -325,7 +328,7 @@
       const it = K.ITEMS.find((i) => i.id === x.id), ph = it.photos && it.photos[x.colour];
       const thumb = ph ? `<img src="${ph[0]}" alt="">` : `<span class="tsw" style="background:${K.COLOURS[x.colour].hex}"></span>`;
       return `<div class="bi" data-k="${k}"><a class="th" href="../website/product.html?item=${it.id}&colour=${x.colour}">${thumb}</a>
-        <div class="bt"><b>${it.name}</b>
+        <div class="bt"><b>${it.name}</b><span class="bp">${K.money(it.price * x.qty)}</span>
         <div class="bsw">${it.colours.map((cc) => `<button data-col="${cc}" aria-label="${K.COLOURS[cc].name}" title="${K.COLOURS[cc].name}">${sw(cc, cc === x.colour)}</button>`).join("")}</div>
         <div class="bctl"><label class="bsize">Size <select aria-label="Size">${["XS", "S", "M", "L"].map((z) => `<option${z === x.size ? " selected" : ""}>${z}</option>`).join("")}</select></label>
         <div class="qty"><button data-q="-1" aria-label="One less">−</button><span>${x.qty}</span><button data-q="1" aria-label="One more">+</button></div></div></div>
